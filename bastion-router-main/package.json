@@ -1,0 +1,39 @@
+{
+  "name": "bastion-router",
+  "version": "1.0.0",
+  "description": "SSH tunnel manager for accessing services through bastion host",
+  "scripts": {
+    "setup": "npm run build && npm run fix-permissions && npm run start && npm run connect",
+    "build": "docker-compose build",
+    "fix-permissions": "node -e \"const fs=require('fs'); const path='logs'; if(!fs.existsSync(path)) fs.mkdirSync(path); try { fs.chmodSync(path, 0o777); console.log('✅ Permissions fixed'); } catch(e) { console.log('⚠️  May need admin rights'); }\"",
+    "start": "docker-compose up -d",
+    "stop": "docker-compose down",
+    "restart": "npm run stop && npm run start",
+    "status": "docker exec -it bastion-router /app/scripts/start.sh status",
+    "list": "docker exec -it bastion-router /app/scripts/start.sh list",
+    "logs": "docker-compose logs -f",
+    "connect": "npm run connect:redis && npm run connect:postgresql && npm run connect:clickhouse",
+    "connect:redis": "docker exec -it bastion-router /app/scripts/start.sh connect redis",
+    "connect:postgresql": "docker exec -it bastion-router /app/scripts/start.sh connect postgresql", 
+    "connect:clickhouse": "docker exec -it bastion-router /app/scripts/start.sh connect clickhouse",
+    "stop-tunnels": "docker exec -it bastion-router /app/scripts/start.sh stop",
+    "shell": "docker exec -it bastion-router /bin/bash",
+    "clean": "docker-compose down -v && docker system prune -f",
+    "health": "docker exec bastion-router /app/scripts/start.sh status",
+    "test": "npm run test:redis && npm run test:postgresql && npm run test:clickhouse",
+    "test:redis": "timeout 5 bash -c '</dev/tcp/localhost/16379' && echo '✅ Redis reachable'",
+    "test:postgresql": "timeout 5 bash -c '</dev/tcp/localhost/15432' && echo '✅ PostgreSQL reachable'",
+    "test:clickhouse": "timeout 5 bash -c '</dev/tcp/localhost/19000' && echo '✅ ClickHouse reachable'"
+  },
+  "keywords": ["ssh", "tunnel", "bastion", "docker", "redis", "postgresql", "clickhouse"],
+  "author": "SearchAtlas Infrastructure Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "."
+  }
+}

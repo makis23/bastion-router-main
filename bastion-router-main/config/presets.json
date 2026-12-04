@@ -1,0 +1,133 @@
+{
+  "presets": {
+    "redis": {
+      "description": "Redis cache servers",
+      "connections": {
+        "redis-ca-redis": {
+          "local_port": 16379,
+          "remote_host": "10.11.241.52",
+          "remote_port": 6379,
+          "description": "Redis CA server"
+        },
+        "redis-gsc-redis": {
+          "local_port": 16380,
+          "remote_host": "10.11.241.12",
+          "remote_port": 6379,
+          "description": "Redis GSC server"
+        },
+        "redis-ke-redis": {
+          "local_port": 16381,
+          "remote_host": "10.11.241.20",
+          "remote_port": 6379,
+          "description": "Redis KE server"
+        },
+        "redis-linkgraph": {
+          "local_port": 16382,
+          "remote_host": "10.11.241.4",
+          "remote_port": 6379,
+          "description": "Redis Linkgraph server"
+        },
+        "redis-otto-ppc-redis": {
+          "local_port": 16383,
+          "remote_host": "10.11.241.28",
+          "remote_port": 6379,
+          "description": "Redis Otto PPC server"
+        },
+        "redis-staging": {
+          "local_port": 16384,
+          "remote_host": "10.11.241.59",
+          "remote_port": 6379,
+          "description": "Redis Staging server"
+        }
+      }
+    },
+    "postgresql": {
+      "description": "PostgreSQL database servers",
+      "connections": {
+        "postgre-ai-agent": {
+          "local_port": 15432,
+          "remote_host": "10.11.240.9",
+          "remote_port": 5432,
+          "description": "PostgreSQL AI Agent database"
+        },
+        "postgre-ca-prod": {
+          "local_port": 15433,
+          "remote_host": "10.11.240.16",
+          "remote_port": 5432,
+          "description": "PostgreSQL CA Production database"
+        },
+        "postgre-gsc-prod-db": {
+          "local_port": 15434,
+          "remote_host": "10.11.240.25",
+          "remote_port": 5432,
+          "description": "PostgreSQL GSC Production database"
+        },
+        "postgre-ke-prod-v3": {
+          "local_port": 15435,
+          "remote_host": "10.11.240.6",
+          "remote_port": 5432,
+          "description": "PostgreSQL KE Production v3 database"
+        },
+        "postgre-linkgraph-prod": {
+          "local_port": 15436,
+          "remote_host": "10.11.240.207",
+          "remote_port": 5432,
+          "description": "PostgreSQL Linkgraph Production database"
+        },
+        "postgre-otto-ppc-prod": {
+          "local_port": 15437,
+          "remote_host": "10.11.240.2",
+          "remote_port": 5432,
+          "description": "PostgreSQL Otto PPC Production database"
+        },
+        "postgre-staging-db": {
+          "local_port": 15438,
+          "remote_host": "10.11.243.3",
+          "remote_port": 5432,
+          "description": "PostgreSQL Staging database"
+        },
+        "postgre-star-destroyer-prod": {
+          "local_port": 15439,
+          "remote_host": "10.11.240.5",
+          "remote_port": 5432,
+          "description": "PostgreSQL Star Destroyer Production database"
+        }
+      }
+    },
+    "clickhouse": {
+      "description": "ClickHouse database servers",
+      "connections": {
+        "clickhouse-ca": {
+          "local_port": 19000,
+          "remote_host": "10.27.242.74",
+          "remote_port": 9000,
+          "description": "ClickHouse CA server"
+        },
+        "clickhouse-ke": {
+          "local_port": 19001,
+          "remote_host": "10.27.241.203",
+          "remote_port": 9000,
+          "description": "ClickHouse KE server"
+        },
+        "clickhouse-staging": {
+          "local_port": 19002,
+          "remote_host": "10.27.247.253",
+          "remote_port": 9000,
+          "description": "ClickHouse Staging server"
+        },
+        "clickhouse-gsc": {
+          "local_port": 19003,
+          "remote_host": "10.27.247.138",
+          "remote_port": 9000,
+          "description": "ClickHouse GSC server"
+        },
+        "clickhouse-main": {
+          "local_port": 19004,
+          "remote_host": "10.27.248.182",
+          "remote_port": 9000,
+          "description": "ClickHouse Main server"
+        }
+      }
+    }
+  }
+}

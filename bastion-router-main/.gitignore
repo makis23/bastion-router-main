@@ -1,0 +1,29 @@
+# Logs directory
+logs/
+
+# Environment files
+.env
+
+# SSH keys (security) - Note: config/ssh_key is intentionally included
+*.pem
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+
+# Docker
+.docker/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+*.tmp
+*.temp

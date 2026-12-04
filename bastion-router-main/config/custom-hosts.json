@@ -1,0 +1,21 @@
+{
+  "custom_hosts": {
+    "example-service": {
+      "local_port": 8000,
+      "remote_host": "your-custom-host.internal",
+      "remote_port": 80,
+      "description": "Example custom service - update with your own"
+    }
+  },
+  "instructions": {
+    "note": "Add your custom host mappings here",
+    "format": {
+      "service-name": {
+        "local_port": "Local port to bind to (must be unique)",
+        "remote_host": "Internal hostname accessible from bastion",
+        "remote_port": "Port on the remote host",
+        "description": "Human-readable description"
+      }
+    }
+  }
+}
